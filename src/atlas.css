@@ -1,0 +1,83 @@
+#languages {
+  --line:color-mix(in srgb,var(--blue) 24%,#ffffff12);
+  --glow:color-mix(in srgb,var(--blue) 18%,transparent);
+  padding:clamp(24px,5vh,66px) max(5%, (100% - 1240px)/2) 9vh;
+  background:radial-gradient(ellipse 52% 440px at 80% 290px,var(--glow),transparent);
+}
+#languages > div { width:100% }
+.choices {
+  display:flex; padding:5px; border:1px solid var(--line); border-radius:18px;
+  background:#ffffff04; gap:4px;
+}
+#languages button { margin:0; font-weight:600; padding:12px 15px; transition:background-color .25s,color .25s,box-shadow .25s }
+#languages .choices button { flex:1; background:transparent; border-color:transparent; color:#c7cadd; border-radius:13px }
+#languages .choices button:hover { color:white; background:#ffffff09 }
+#languages .choices button[aria-pressed=true] { background:var(--button); color:var(--ink); box-shadow:0 0 26px var(--glow) }
+.profile,.lab,.project { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:6%; padding-block:clamp(40px,5vw,80px) }
+.profile > div,.lab > div,.project > div { min-width:0 }
+#languages small { display:block; color:var(--light); font:600 13px/1.5 monospace; text-transform:uppercase; letter-spacing:.09em }
+#languages h2 { font-size:clamp(54px,7.6vw,108px); margin:14px 0 18px; line-height:1.06; letter-spacing:-.068em }
+#languages p { font-size:clamp(16px,1.3vw,20px); line-height:1.65; margin:0 0 22px; max-width:50ch }
+.tools,.lab > div > div:not(.tab) { display:flex; flex-wrap:wrap; gap:8px }
+#languages .tools button { font:14px monospace; border-radius:24px; padding:8px 14px }
+#languages .toolUse { font-size:15px; margin:14px 0 0; min-height:4.95em; border-left:2px solid var(--blue); padding-left:14px }
+.numberDots { display:grid; grid-template-columns:repeat(var(--n),minmax(0,24px)); gap:5px }
+.numberDots i { background:var(--button); border-radius:5px; aspect-ratio:1; display:grid; place-items:center; font:600 13px monospace; color:var(--ink) }
+.numberDots.mode1 { grid-template-columns:repeat(var(--n),14px); gap:4px }
+.numberDots.mode3 i { border-radius:50%; margin-right:4px }
+.numberDots.mode3 i:nth-child(odd) { margin:0 -3px 0 0 }
+.numberDots.mode3 i:last-child:nth-child(odd) { background:var(--split-a); box-shadow:0 0 14px var(--split-a) }
+.emblem { width:100%; max-width:570px; justify-self:center; overflow:visible; background:radial-gradient(closest-side,var(--glow),transparent) }
+.emblem text { text-anchor:middle; dominant-baseline:central; font-weight:850; letter-spacing:-.075em }
+.crystal { filter:drop-shadow(0 0 14px var(--glow)) }
+.dial { transform-origin:center }
+.lab,.project { border-top:1px solid var(--line); align-items:start }
+#languages h3 { margin:12px 0 22px; font-size:clamp(28px,3vw,48px); line-height:1.12; letter-spacing:-.05em }
+#languages .lab button { font-size:14px; padding:10px 12px }
+#languages .lab p { margin:20px 0 0; font-size:16px }
+.lab label { display:flex; align-items:center; gap:20px; font:18px monospace; color:var(--light); margin-top:16px }
+.lab input { flex:1; min-width:0; accent-color:var(--light); height:38px; cursor:pointer }
+.lab .console { margin:0; border-color:var(--line); box-shadow:0 18px 60px #0003; background:linear-gradient(135deg,var(--glow),#ffffff04 80%) }
+.lab .tab:after { content:''; width:7px; height:7px; background:var(--light); border-radius:50%; margin-left:auto; box-shadow:-15px 0 var(--blue),-30px 0 var(--edge) }
+#languages pre { font-size:clamp(14px,1.35vw,19px); min-height:120px; display:grid; align-content:center; counter-reset:line; color:#eef4ff }
+.lab code { padding-left:3ch; position:relative; counter-increment:line }
+.lab code:before { content:counter(line); position:absolute; left:0; color:#93a4c1 }
+.lab .keyword { color:var(--split-a) }
+.lab .literal { color:var(--split-b) }
+.lab mark { background:none; color:var(--light) }
+.lab mark:last-of-type { background:var(--glow); outline:1px solid var(--line); border-radius:3px }
+.lab output { white-space:pre-line; line-height:1.45; border-top:1px solid var(--line) }
+#languages output small { color:#b5bfd4; margin-bottom:10px }
+.project ol { padding:0; list-style:none; margin:0; counter-reset:step }
+.project li { display:flex; gap:18px; padding:14px 0; line-height:1.6; color:#dee2ef; counter-increment:step }
+.project li + li { border-top:1px solid var(--line) }
+.project li:before { content:'0' counter(step); color:var(--light); font-family:monospace }
+@media(prefers-reduced-motion:no-preference) {
+  .profile,.toolUse,.numberDots i { animation:enter .42s ease-out }
+  .lab code { animation:enter .32s backwards }
+  .crystal { animation:floatBadge 6s ease-in-out infinite }
+  .dial { animation:rotateDial 65s linear infinite }
+  @supports (animation-timeline:view()) {
+    .lab,.project { animation:enter linear both; animation-timeline:view(); animation-range:entry 0% entry 32% }
+  }
+}
+@keyframes rotateDial { to { transform:rotate(360deg) } }
+@keyframes floatBadge { 50% { transform:translateY(-10px) } }
+@media(max-width:960px) {
+  .profile { grid-template-columns:54% 43%; gap:3% }
+  .lab,.project { gap:4% }
+  #languages .choices button { padding-inline:6px }
+}
+@media(max-width:700px) {
+  #languages { background:radial-gradient(ellipse 80% 250px at 50% 275px,var(--glow),transparent) }
+  .choices { display:grid; grid-template-columns:repeat(6,1fr) }
+  .choices button { grid-column:span 2; font-size:14px }
+  .choices button:nth-child(-n+2) { grid-column:span 3 }
+  .profile,.lab,.project { grid-template-columns:100%; gap:24px; padding-block:32px }
+  .emblem { grid-row:1; width:min(75vw,330px) }
+  #languages small { font-size:12px; letter-spacing:.04em }
+  #languages h2 { font-size:14vw }
+  .project h3 { margin-bottom:0 }
+  .project { gap:0 }
+  #languages .tools button { font-size:13px; padding:7px 10px }
+}

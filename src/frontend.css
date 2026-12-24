@@ -1,0 +1,97 @@
+#frontend {
+  --fe-line:color-mix(in srgb,var(--blue) 25%,#ffffff12);
+  --fe-glow:color-mix(in srgb,var(--blue) 16%,transparent);
+  padding:0 max(5%, (100% - 1240px)/2);
+  background:radial-gradient(ellipse 46% 400px at 74% 220px,var(--fe-glow),transparent);
+}
+.feRow { width:100%; display:grid; grid-template-columns:46% 49%; gap:5%; align-items:center; padding:clamp(42px,5vw,80px) 0; border-bottom:1px solid var(--fe-line) }
+.feRow > * { min-width:0 }
+.feRow small { color:var(--light); font:600 13px/1.6 monospace; text-transform:uppercase; letter-spacing:.08em }
+.feRow h2 { font-size:clamp(58px,9vw,124px); letter-spacing:-.075em; margin:12px 0 20px; line-height:1.12; width:fit-content; padding-right:.06em; background:linear-gradient(110deg,white 15%,var(--light) 63%,var(--edge)); color:transparent; background-clip:text }
+.feRow h3 { font-size:clamp(30px,3.2vw,48px); letter-spacing:-.05em; line-height:1.12; margin:14px 0 24px }
+.feRow p { font-size:clamp(16px,1.3vw,20px); line-height:1.65; margin:18px 0 0 }
+.feIntro { padding-block:clamp(25px,3vw,48px) }
+#frontend .layers { display:grid; place-items:center; width:100%; margin:0; padding:0; background:transparent; color:inherit; border:none; text-decoration:none }
+.stack {
+  position:relative; width:100%; max-width:580px; aspect-ratio:1.22; display:block;
+  background:radial-gradient(var(--fe-line) 1px,transparent 1.5px) center/19px 19px;
+  container-type:inline-size;
+}
+.sheet {
+  display:block; position:absolute; inset:23% 16%; color:var(--tone);
+  border:1.5px solid currentColor; border-radius:3cqw;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--tone) 23%,var(--space)),color-mix(in srgb,var(--tone) 5%,var(--space)) 65%);
+  box-shadow:0 1cqw 0 -2px var(--space),0 1cqw 0 -1px currentColor,0 3cqw 9cqw var(--fe-glow),inset 0 0 4cqw var(--fe-glow);
+  transform:translateY(var(--lift)) rotateX(56deg) rotateZ(-28deg);
+}
+.sheet0 { --tone:var(--edge); --lift:40% }
+.sheet1 { --tone:var(--blue); --lift:0% }
+.sheet2 { --tone:var(--light); --lift:-40% }
+.sheet2:before { content:''; position:absolute; inset:0; border-radius:inherit; z-index:-1; background:linear-gradient(135deg,color-mix(in srgb,var(--light) 23%,var(--space)),var(--space)) }
+.sheet.sheet2 { background:transparent }
+.sheet b { position:absolute; bottom:5%; right:6%; font:bold 5cqw monospace; letter-spacing:-.05em }
+.sheetBar { display:flex; gap:1.2cqw; padding:2.4cqw; border-bottom:1px solid currentColor }
+.sheetBar i { width:1.6cqw; height:1.6cqw; background:currentColor; border-radius:50% }
+.sheetBody { display:grid; grid-template-columns:44% 48%; gap:10% 8%; padding:5%; height:79% }
+.sheetBody i { border:1px solid currentColor; border-radius:1cqw }
+.sheetBody i:first-child { grid-row:1/6 }
+.sheet1 .sheetBody i { background:currentColor; border:0 }
+.sheet1 .sheetBody i:first-child { background:linear-gradient(140deg,var(--light),var(--blue),var(--edge)) }
+.sheetBody i:last-child { width:50% }
+.sheet svg { width:100%; position:absolute; left:0; top:12% }
+.layerHint { font-size:14px; font-weight:550; color:var(--light); padding:10px 18px; border-radius:24px; border:1px solid var(--fe-line); background:var(--space) }
+.layers:hover .layerHint { border-color:var(--light) }
+.layers[aria-pressed=true] .sheet { transform:translateY(0) rotateX(0) rotateZ(0); box-shadow:none }
+.layers[aria-pressed=true] .sheet2:before { opacity:0 }
+.layers[aria-pressed=true] .sheet2 b,.layers[aria-pressed=true] .sheet2 .sheetBar { opacity:0 }
+.feSteps { display:flex; flex-wrap:wrap; gap:7px }
+#frontend .feSteps button { margin:0; padding:10px 13px; font-size:14px; font-weight:600 }
+.feRow label { display:grid; gap:5px; font:16px monospace; color:var(--light); margin:22px 0 10px }
+.feRow input { width:100%; margin:0; height:34px; cursor:pointer; accent-color:var(--light) }
+.feRow .console { background:linear-gradient(145deg,var(--fe-glow),#ffffff04 80%); border-color:var(--fe-line); margin:0 }
+.feRow pre { font-size:clamp(14px,1.16vw,18px); padding:22px 5%; min-height:115px }
+.feRow .demo,.gridPreview { background:radial-gradient(var(--fe-line) 1px,transparent 1.4px) center/15px 15px,#0002; border-top:1px solid var(--fe-line) }
+#frontend .demo .cta { padding:14px 30px }
+.demo button:disabled { opacity:1 }
+.feRow code { color:#d7dded; font-size:clamp(13px,1.2vw,17px); line-height:1.6; overflow-wrap:anywhere }
+.gridPreview { min-height:345px; display:grid; place-items:center; border:1px solid var(--fe-line); padding:18px; border-radius:18px }
+.gridPreview > div { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:8px; padding:12px; background:var(--space); border:1px solid var(--blue); border-radius:14px; box-shadow:0 0 30px var(--fe-glow) }
+.gridPreview b { grid-column:1/-1; font-size:10px; color:var(--light); margin-bottom:5px }
+.gridPreview span { display:grid; place-items:center; min-height:44px; border-radius:7px; background:var(--fe-glow); color:var(--light); font:16px monospace }
+.gridPreview span:nth-child(odd) { background:color-mix(in srgb,var(--edge) 18%,transparent); color:white }
+.deeper { align-items:start; border:none }
+.deeper details { border-bottom:1px solid var(--fe-line); padding:10px 0 }
+.deeper summary { cursor:pointer; font-weight:650; font-size:18px; display:flex; justify-content:space-between; align-items:center; min-height:44px }
+.deeper summary:after { content:'+'; color:var(--light); font:24px monospace }
+.deeper details[open] summary:after { transform:rotate(45deg) }
+.deeper p { margin:0 0 18px; font-size:16px }
+@media(prefers-reduced-motion:no-preference) {
+  .sheet { transition:transform .85s cubic-bezier(.2,.75,.16,1),box-shadow .6s,background-color .5s }
+  .sheet2 b,.sheetBar,.deeper summary:after { transition:opacity .32s,transform .3s }
+  .layers[aria-pressed=false] .sheet { animation:hoverSheet 5s ease-in-out infinite }
+  .sheet2:before { transition:opacity .6s }
+  .layers[aria-pressed=false] .sheet1 { animation-delay:-1s }
+  .layers[aria-pressed=false] .sheet2 { animation-delay:-2s }
+  .pointer { animation:point 4s ease-in-out infinite }
+  .gridPreview > div { transition:width .2s ease-out }
+  .builder p,.deeper details[open] p { animation:enter .38s ease-out }
+  @supports (animation-timeline:view()) {
+    .feRow:not(.feIntro) { animation:enter linear both; animation-timeline:view(); animation-range:entry 0% entry 32% }
+  }
+}
+@keyframes hoverSheet { 50% { translate:0 -1.5cqw } }
+@keyframes point { 50% { transform:translate(70px,-10px) } }
+@media(max-width:960px) {
+  #frontend .feSteps button { padding-inline:8px; font-size:13px }
+  .feRow small { font-size:12px; letter-spacing:.03em }
+}
+@media(max-width:740px) {
+  #frontend { background:radial-gradient(ellipse 82% 280px at 50% 425px,var(--fe-glow),transparent) }
+  .feRow { grid-template-columns:100%; gap:26px }
+  .feIntro { padding-block:34px; text-align:center }
+  .feIntro h2 { margin:10px auto; font-size:17vw }
+  .feIntro p { margin-top:12px }
+  .stack { max-width:390px }
+  .deeper h3 { margin-bottom:0 }
+  .gridPreview { padding:6px }
+}

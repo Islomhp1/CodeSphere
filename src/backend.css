@@ -1,0 +1,63 @@
+#backend {
+  --line:color-mix(in srgb,var(--blue) 22%,#ffffff12);
+  --aura:color-mix(in srgb,var(--blue) 18%,transparent);
+  padding:0 max(5%, (100% - 1240px)/2);
+  background:radial-gradient(ellipse 48% 400px at 75% 220px,var(--aura),transparent);
+}
+#backend > div { width:100%; padding-block:clamp(40px,5vw,74px) }
+#backend small { color:var(--light); font:600 13px/1.5 monospace; text-transform:uppercase; letter-spacing:.09em }
+#backend h2 { font-size:clamp(58px,9vw,124px); width:fit-content; margin:12px 0 22px; letter-spacing:-.07em; line-height:1.12; padding-right:.06em; background:linear-gradient(110deg,white 16%,var(--light) 60%,var(--edge)); color:transparent; background-clip:text }
+#backend p { font-size:clamp(16px,1.3vw,20px); line-height:1.65; margin:0; max-width:76ch }
+.beHero { display:grid; grid-template-columns:41% 56%; gap:28px 3%; align-items:center }
+.network { width:100%; overflow:visible; background:radial-gradient(var(--line) 1px,transparent 1.5px) center/18px 18px }
+.network text { text-anchor:middle; fill:#eef3ff; font:600 20px monospace }
+.network .screen { fill:var(--light); font:bold 40px monospace }
+.network .apiLabel { font:bold 26px monospace; letter-spacing:4px; fill:var(--light) }
+.network .lit { filter:drop-shadow(0 0 10px var(--blue)) }
+.signal { stroke:var(--light); stroke-width:6; stroke-linecap:round; fill:none; filter:drop-shadow(0 0 6px var(--light)) }
+.signal[href="#inbound"] { stroke:var(--edge); filter:drop-shadow(0 0 6px var(--edge)) }
+.beControls { grid-column:1/-1; display:flex; align-items:center; flex-wrap:wrap; gap:18px; padding:20px 0; border-block:1px solid var(--line) }
+.beControls > div { display:flex; gap:6px; flex-wrap:wrap }
+#backend button { font-size:14px; font-weight:600; margin:0; padding:12px 14px }
+#backend button:disabled { cursor:wait }
+#backend .cta { color:var(--ink); border:0; padding-inline:22px; font-weight:750 }
+.beControls output { color:var(--light); font:15px/1.5 monospace; margin-left:auto }
+#backend .beTrace { padding-top:0 }
+#backend h3 { font-size:clamp(30px,3.2vw,50px); letter-spacing:-.05em; margin:12px 0 22px }
+.bePair { display:grid; grid-template-columns:1fr 1fr; gap:18px }
+.bePair .console { min-width:0; border-color:var(--line); background:linear-gradient(135deg,var(--aura),#ffffff03 86%) }
+.bePair pre { font-size:clamp(14px,1.25vw,19px); min-height:155px; padding:22px 5% }
+.bePair .tab:before { content:'↗'; font-size:20px }
+.bePair .console:last-child .tab:before { content:'↙'; color:var(--edge) }
+#backend .timing { margin-top:18px; font-size:14px }
+.beTrace summary { cursor:pointer; color:var(--light); padding:16px 0 }
+.beTrace details pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; line-height:1.65; margin:0; width:100% }
+.beGuide { border-top:1px solid var(--line) }
+.beGuide > div { display:grid; grid-template-columns:32% 1fr; padding:26px 0; gap:16px; border-bottom:1px solid var(--line) }
+.beGuide h4 { font:600 clamp(18px,1.7vw,26px) monospace; color:var(--light); margin:0 }
+@media(prefers-reduced-motion:no-preference) {
+  .network g { transition:filter .3s }
+  .signal { stroke-dasharray:32 400; animation:transfer .95s ease-in-out both }
+  .led { animation:blinkServer 2.3s ease-in-out infinite }
+  @supports (animation-timeline:view()) {
+    .beGuide > div,.bePair { animation:enter linear both; animation-timeline:view(); animation-range:entry 0% entry 35% }
+  }
+}
+@keyframes transfer { from { stroke-dashoffset:32 } to { stroke-dashoffset:-335 } }
+@keyframes blinkServer { 50% { opacity:.5; filter:drop-shadow(0 0 6px var(--light)) } }
+@media(max-width:1050px) {
+  .beControls output { width:100%; margin:0 }
+  .beControls { gap:12px }
+}
+@media(max-width:740px) {
+  .beHero,.bePair,.beGuide > div { grid-template-columns:100%; gap:15px }
+  #backend { background:radial-gradient(ellipse 80% 280px at 50% 345px,var(--aura),transparent) }
+  #backend .beHero { text-align:center; padding-top:30px }
+  #backend h2 { margin:10px auto; font-size:17vw }
+  .beControls,.beControls > div { justify-content:center }
+  #backend .beControls > div button { font-size:13px; padding:8px }
+  .network { max-width:460px; justify-self:center }
+  .network text:not(.screen) { font-size:23px }
+  .bePair .console { margin-top:6px }
+  .bePair pre { min-height:0 }
+}

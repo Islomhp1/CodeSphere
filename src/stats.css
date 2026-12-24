@@ -1,0 +1,68 @@
+#stats {
+  --line:color-mix(in srgb,var(--blue) 16%,#ffffff0d);
+  --haze:color-mix(in srgb,var(--blue) 17%,transparent);
+  padding:0 max(5%, (100% - 1240px)/2);
+  background:radial-gradient(ellipse 48% 510px at 75% 265px,var(--haze),transparent);
+}
+.statRow { width:100%; display:grid; grid-template-columns:47% 46%; align-items:center; gap:7%; padding:clamp(44px,5vw,84px) 0; border-bottom:1px solid var(--line) }
+.statRow > div { min-width:0 }
+.statRow small { font:600 13px/1.5 monospace; letter-spacing:.075em; text-transform:uppercase; color:var(--light) }
+#stats h2 { width:fit-content; font-size:clamp(48px,7.3vw,105px); letter-spacing:-.07em; line-height:1.1; padding-right:.05em; margin:14px 0 18px; background:linear-gradient(115deg,white 12%,var(--light) 65%,var(--edge)); color:transparent; background-clip:text }
+.statRow h3 { font-size:clamp(28px,3vw,48px); letter-spacing:-.045em; margin:15px 0 20px; line-height:1.12 }
+#stats p { margin:14px 0 22px; font-size:clamp(16px,1.3vw,20px); line-height:1.6 }
+#stats .fact { font-size:15px; margin:18px 0 12px; min-height:4.8em }
+.growth a { color:var(--light); font-size:14px; text-underline-offset:4px; text-decoration:underline }
+.growthKeys { display:grid; gap:6px }
+#stats .growthKeys button,#stats .lengthChart button { display:grid; width:100%; grid-template-columns:12px 1fr auto; gap:14px; align-items:center; text-align:left; padding:12px 16px; color:#f2f6ff; border-color:transparent; margin:0; font-weight:550; text-decoration:none }
+.growthKeys i { width:9px; height:9px; border-radius:50%; background:var(--tone); box-shadow:0 0 12px var(--tone) }
+.growthKeys b { font:600 17px monospace; color:var(--tone) }
+#stats .growthKeys button[aria-pressed=true] { border-color:var(--tone); background:color-mix(in srgb,var(--tone) 8%,transparent) }
+.rings { width:100%; max-width:550px; justify-self:center; overflow:visible; background:radial-gradient(closest-side,var(--haze),transparent) }
+.arc { filter:drop-shadow(0 0 5px currentColor) }
+.statRow label { display:grid; color:var(--light); font:16px monospace; gap:5px }
+.statRow input { width:100%; margin:0; accent-color:var(--light); cursor:pointer; height:36px }
+.comparisons,.spectrum { border:1px solid var(--line); padding:clamp(20px,3vw,42px); border-radius:22px; background:linear-gradient(145deg,var(--haze),#ffffff03 82%) }
+.comparisons > div { margin-top:22px; display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:12px }
+.statRow strong { font-size:clamp(23px,2.4vw,38px); letter-spacing:-.04em; font-variant-numeric:tabular-nums }
+.track { width:100%; height:10px; border-radius:8px; background:var(--line); display:block }
+.track i { display:block; height:100%; background:linear-gradient(90deg,var(--blue),var(--light)); border-radius:inherit }
+.comparisons > div:nth-of-type(2) i { background:var(--split-a) }
+#stats .comparisons p { margin:22px 0 0; font-size:15px }
+.comparisons .halves { border-top:1px solid var(--line); padding-top:18px; font-size:14px }
+.comparisons .halves code { font-size:15px; line-height:1.7 }
+.spectrum strong { display:block; font-size:clamp(36px,4.8vw,72px); margin-bottom:6px }
+.statRow code { color:var(--light); font-size:clamp(14px,1.3vw,20px); overflow-wrap:anywhere }
+.strips { display:flex; align-items:center; height:154px; margin-top:20px }
+.strips i { flex:1; border-radius:2px }
+.lengthChart { position:relative; height:250px; margin-bottom:16px }
+#stats .lengthChart button { position:absolute; top:0; height:50px; grid-template-columns:90px 1fr 28px; padding:0 10px; background:none; font-size:15px; gap:10px }
+#stats .lengthChart button[aria-pressed=true] { background:var(--haze); color:var(--light) }
+#stats .lengthChart button:hover,#stats .growthKeys button:hover { border-color:var(--light) }
+@media(prefers-reduced-motion:no-preference) {
+  .arc { transition:opacity .45s; animation:drawArc 1.25s cubic-bezier(.2,.75,.2,1) backwards }
+  .rings g:last-child,.fact { animation:enter .4s ease-out }
+  .track i { transition:width .38s ease-out }
+  .strips i { transition:background-color .35s ease }
+  #stats .lengthChart button { transition:transform .6s cubic-bezier(.22,.8,.22,1), background-color .25s }
+  @supports (animation-timeline:view()) {
+    .statRow:not(.growth) { animation:enter linear both; animation-timeline:view(); animation-range:entry 0% entry 30% }
+    .strips i { animation:riseStrip linear both; animation-timeline:view(); animation-range:entry 0% entry 95% }
+  }
+}
+@keyframes drawArc { from { stroke-dasharray:0 200 } }
+@keyframes riseStrip { from { transform:scaleY(.02) } }
+@media(max-width:960px) {
+  .statRow { grid-template-columns:48% 48%; gap:4% }
+  #stats .fact { min-height:6.4em }
+}
+@media(max-width:740px) {
+  #stats { background:radial-gradient(ellipse 82% 350px at 50% 55vh,var(--haze),transparent) }
+  .statRow { grid-template-columns:100%; gap:20px; padding:34px 0 }
+  #stats h2 { font-size:13vw }
+  .growth > div { display:contents }
+  .growth { gap:10px }
+  .growth h2,.growth p:first-of-type { margin:0!important }
+  .rings { grid-row:4; width:min(88%,360px) }
+  #stats .fact { min-height:0; margin:4px 0 }
+  .statRow small { font-size:12px }
+}
