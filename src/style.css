@@ -17,7 +17,18 @@ body { color:#f8f9ff; font-family:'Inter Variable',sans-serif }
 }
 [data-theme="Matrix Emerald"] { --blue:#16ed85; --light:#83ffbd; --edge:#00ff8c; --space:#000704 }
 a { text-decoration:none; color:inherit }
-footer { display:flex; justify-content:space-between; align-items:center; padding:14px 5%; font-size:14px; color:#c0c4d4; border-top:1px solid #ffffff18 }
+footer { display:flex; justify-content:space-between; align-items:center; position:relative; isolation:isolate; height:64px; padding:0 5%; font-size:14px; color:#d0d6e7 }
+footer::before {
+  content:''; position:absolute; inset:-22px 0 0; z-index:-1; pointer-events:none;
+  background:linear-gradient(transparent,color-mix(in srgb,var(--space) 65%,transparent));
+  backdrop-filter:blur(14px); mask-image:linear-gradient(transparent,black 75%);
+}
+[data-page-id="home"] { --overlap:64px }
+[data-page-id="home"] footer { margin-top:calc(-1 * var(--overlap)) }
+.story { height:calc(var(--scenes,6) * 100svh - var(--header) + var(--overlap)) }
+@media(max-width:740px) and (min-height:521px) {
+  [data-page-id="home"] { --overlap:32px }
+}
 footer a { display:inline-block; padding:14px 0; color:var(--light); font-weight:600 }
 footer a:hover { text-decoration:underline }
 header,nav,.brand,.settings { display:flex; align-items:center }
@@ -68,7 +79,7 @@ nav a:hover { color:var(--light) }
 .palette > div { width:226px; right:-60px }
 .palette button { white-space:nowrap }
 .language summary,.language button,nav a,button { transition:background-color .25s,color .25s,border-color .25s }
-section { scroll-margin-top:var(--header); padding:8vh 7%; min-height:66svh; border-bottom:1px solid #ffffff18 }
+section { scroll-margin-top:var(--header); padding:8vh 7%; min-height:66svh }
 #home {
   isolation:isolate; min-height:calc(100svh - var(--header)); overflow:hidden;
   position:relative; display:flex; align-items:center; padding:0 0 0 5%;
@@ -170,7 +181,6 @@ section:not(#home) button[aria-pressed=true] { background:color-mix(in srgb,var(
 [data-theme="Cosmic Blue"] { --split-a:#ffc066; --split-b:#bd92ff }
 [data-theme="Cyber Purple"] { --split-a:#54ffe1; --split-b:#ff9667 }
 [data-theme="Matrix Emerald"] { --split-a:#ffe36a; --split-b:#64cbff }
-.story { height:calc(var(--scenes,6) * 100svh - var(--header)) }
 #home { position:sticky; top:var(--header); --intro:1; border:0 }
 .planet,.down { opacity:var(--intro) }
 .copy { opacity:clamp(0,2 * var(--intro) - 1,1) }
@@ -190,14 +200,22 @@ section:not(#home) button[aria-pressed=true] { background:color-mix(in srgb,var(
 .down { position:absolute; bottom:24px; left:50%; pointer-events:none }
 .down:after { content:''; display:block; width:12px; height:12px; margin:auto; border:solid var(--light); border-width:0 2px 2px 0; transform:rotate(45deg) }
 @media(prefers-reduced-motion:no-preference) {
+  [data-page-id="frontend"] { --effect:layerShift }
+  [data-page-id="backend"] { --effect:packetShift }
+  [data-page-id="stats"] { --effect:barShift }
+  [data-page-id="quiz"] { --effect:scoreShift }
   .glitch { position:relative; display:block; width:fit-content }
   .glitch > span { position:absolute; inset:0; pointer-events:none; text-transform:inherit }
   .glitch > span::before,.glitch > span::after {
     content:attr(data-copy); position:absolute; inset:0; opacity:0;
-    color:var(--split-a); --shift:.12em; animation:slice .74s .32s ease-out;
+    color:var(--split-a); --shift:.12em; animation:var(--effect,slice) .74s .32s ease-out;
   }
   .glitch > span::after { color:var(--split-b); --shift:-.1em; animation-delay:.38s }
-  .glitch:is(:hover,.pulse) > span::before,.glitch:is(:hover,.pulse) > span::after {
+  footer:not(.revealed) .glitch > span::before,footer:not(.revealed) .glitch > span::after { animation:none }
+  footer.revealed > a .glitch > span::before { animation-delay:.48s }
+  footer.revealed > a .glitch > span::after { animation-delay:.54s }
+  .glitch:is(:hover,.pulse) > span::before,.glitch:is(:hover,.pulse) > span::after,
+  footer a:focus-visible .glitch > span::before,footer a:focus-visible .glitch > span::after {
     animation-name:reslice; animation-delay:0s;
   }
   .glitch:is(:hover,.pulse) > span::after { animation-delay:.055s }
@@ -223,6 +241,26 @@ section:not(#home) button[aria-pressed=true] { background:color-mix(in srgb,var(
 @keyframes signalSplit {
   18%,65% { translate:2px; text-shadow:-3px 0 var(--split-a),3px 0 var(--split-b) }
   38%,78% { translate:-2px; text-shadow:2px 0 var(--split-a),-2px 0 var(--split-b) }
+}
+@keyframes layerShift {
+  0%,100% { opacity:0; clip-path:inset(50% 0) }
+  30%,68% { opacity:1; clip-path:inset(15% 0 56%); transform:translate(var(--shift),calc(-1 * var(--shift))) }
+  48% { opacity:.8; clip-path:inset(63% 0 14%); transform:translateY(var(--shift)) }
+}
+@keyframes packetShift {
+  0%,100% { opacity:0; clip-path:inset(5% 100% 5% 0) }
+  25%,80% { opacity:1; clip-path:inset(5% 60% 5% 12%); transform:translateY(var(--shift)) }
+  54% { opacity:1; clip-path:inset(5% 0 5% 76%); transform:translateX(var(--shift)) }
+}
+@keyframes barShift {
+  0%,100% { opacity:0; clip-path:inset(100% 0 0) }
+  35%,72% { opacity:1; clip-path:polygon(0 100%,0 65%,25% 65%,25% 45%,50% 45%,50% 30%,75% 30%,75% 12%,100% 12%,100% 100%); transform:translateY(var(--shift)) }
+  55% { opacity:.35; transform:translateX(var(--shift)) }
+}
+@keyframes scoreShift {
+  0%,100% { opacity:0; transform:scale(1) }
+  32%,68% { opacity:.9; transform:scale(1.03) translateX(var(--shift)); clip-path:inset(25% 0 46%) }
+  48% { opacity:.65; transform:scale(.98); clip-path:inset(53% 0 20%) }
 }
 @keyframes drift { 50% { transform:translateY(6px) rotate(45deg) } }
 @keyframes enter { from { opacity:0; translate:0 14px } }

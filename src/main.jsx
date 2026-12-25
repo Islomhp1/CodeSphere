@@ -7,6 +7,7 @@ import CodeMotion from './CodeMotion'
 import './style.css'
 import Quiz from './Quiz'
 import Stats from './Stats'
+import Glitch from './Glitch'
 import Backend from './Backend'
 import Frontend from './Frontend'
 import LanguageAtlas from './LanguageAtlas'
@@ -94,6 +95,14 @@ function currentPage() {
 function App() {
   const [route,setRoute] = useState(currentPage)
   const {id:active,lang} = route
+  const footer = useRef(null)
+  useEffect(()=>{
+    const observer = new IntersectionObserver(([entry])=>{
+      entry.target.classList.toggle('revealed',entry.intersectionRatio >= .65)
+    },{threshold:.65})
+    observer.observe(footer.current)
+    return ()=>observer.disconnect()
+  },[])
   function navigate(id,language) {
     if (id===active && language===lang) {
       window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
@@ -166,7 +175,7 @@ function App() {
     }
   }, [])
 
-  return <div data-theme={theme} onClick={follow}>
+  return <div data-theme={theme} data-page-id={active} onClick={follow}>
     <header>
       <a className="brand" href={pathFor('home',lang)}><span className="mark">&lt;/&gt;</span>CodeSphere</a>
       <nav>{ids.map((id,i) => (
@@ -203,9 +212,9 @@ function App() {
       {active === 'stats' && <Stats t={t} snippet={snippet} names={Object.keys(examples)} sorted={sorted} setSorted={setSorted}/>}
       <React.Activity mode={active==='quiz'?'visible':'hidden'}><Quiz t={t} lang={lang}/></React.Activity>
     </main>
-    <footer>
-      <span>{t('Muallif','Автор','Author')} · <a href="https://github.com/Islomhp1" target="_blank" rel="noreferrer">Islombek</a></span>
-      <a href="https://github.com/Islomhp1/CodeSphere" target="_blank" rel="noreferrer">GitHub ↗</a>
+    <footer ref={footer}>
+      <span>{t('Muallif','Автор','Author')} · <a href="https://github.com/Islomhp1" target="_blank" rel="noreferrer"><Glitch as="span">Islombek</Glitch></a></span>
+      <a href="https://github.com/Islomhp1/CodeSphere" target="_blank" rel="noreferrer"><Glitch as="span">GitHub ↗</Glitch></a>
     </footer>
     </div>
 }
