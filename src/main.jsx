@@ -7,7 +7,7 @@ import CodeMotion from './CodeMotion'
 import './style.css'
 import Quiz from './Quiz'
 import Stats from './Stats'
-import Glitch, { replayGlitch } from './Glitch'
+import Glitch from './Glitch'
 import Backend from './Backend'
 import Frontend from './Frontend'
 import LanguageAtlas from './LanguageAtlas'
@@ -84,12 +84,12 @@ function Title({ text }) {
     let index = 0
     const timer = setInterval(() => {
       index++
-      setDisplay(text.split('').map((c,i) => i < index || i >= index + 3 || c === ' ' ? c : '{}#01'[Math.floor(Math.random()*5)]).join(''))
+      setDisplay(text.split('').map((c,i) => i < index || c === ' ' ? c : '{}#01'[Math.floor(Math.random()*5)]).join(''))
       if (index >= text.length) clearInterval(timer)
     }, 40)
     return () => clearInterval(timer)
   }, [text])
-  return <span className="decode" onMouseEnter={e=>replayGlitch(e.currentTarget)}>{text}<b data-text={display} key={text} aria-hidden="true">{display}</b></span>
+  return <span className="decode">{text}<b data-text={display} key={text} aria-hidden="true">{display}</b></span>
 }
 
 function currentPage() {
@@ -175,7 +175,8 @@ function App() {
         return !item.closest('[inert]') && rect.height && rect.top >= top && rect.bottom <= innerHeight
       })
       if (!item || item.matches(':hover')) return
-      replayGlitch(item)
+      item.classList.add('pulse')
+      setTimeout(()=>item.classList.remove('pulse'),1000)
     }, 60000)
     return () => {
       window.removeEventListener('hashchange', update)
@@ -221,10 +222,7 @@ function App() {
       {active === 'stats' && <Stats t={t} snippet={snippet} names={Object.keys(examples)} sorted={sorted} setSorted={setSorted}/>}
       <React.Activity mode={active==='quiz'?'visible':'hidden'}><Quiz t={t} lang={lang}/></React.Activity>
     </main>
-    <footer ref={footer} onFocus={e=>{
-      const label = e.target.querySelector('.glitch')
-      if (label && e.target.matches(':focus-visible')) replayGlitch(label)
-    }}>
+    <footer ref={footer}>
       <span>{t('Muallif','Автор','Author')} · <a href="https://github.com/Islomhp1" target="_blank" rel="noreferrer"><Glitch as="span">Islombek</Glitch></a></span>
       <a href="https://github.com/Islomhp1/CodeSphere" target="_blank" rel="noreferrer"><Glitch as="span">GitHub ↗</Glitch></a>
     </footer>

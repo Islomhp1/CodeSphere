@@ -1,7 +1,7 @@
 #quiz {
   --qline:color-mix(in srgb,var(--blue) 18%,#ffffff12);
   --aura:color-mix(in srgb,var(--blue) 15%,transparent);
-  padding:clamp(28px,5vh,48px) max(5%, (100% - 1000px)/2);
+  padding:clamp(28px,5vh,48px) max(5%, (100% - 1160px)/2);
   background:radial-gradient(ellipse 46% 440px at 22% 270px,var(--aura),transparent);
   justify-content:flex-start;
 }

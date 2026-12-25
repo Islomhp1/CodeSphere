@@ -8,8 +8,8 @@ body { color:#f8f9ff; font-family:'Inter Variable',sans-serif }
   --button:linear-gradient(115deg,var(--light),var(--blue));
   --ink:#030817;
   --header:72px;
-  --gutter:max(5%, (100% - 1200px)/2);
-  --content-margin:max(5%, (100% - 1080px)/2);
+  --gutter:max(5%, (100% - 1440px)/2);
+  --content-margin:max(5%, (100% - 1360px)/2);
   --page-title:clamp(40px,6vw,68px);
   --section-title:clamp(28px,3vw,36px);
   --body-size:clamp(16px,1.3vw,17px);
@@ -205,30 +205,32 @@ section:not(#home) button[aria-pressed=true] { background:color-mix(in srgb,var(
 .down { position:absolute; bottom:24px; left:50%; pointer-events:none }
 .down:after { content:''; display:block; width:12px; height:12px; margin:auto; border:solid var(--light); border-width:0 2px 2px 0; transform:rotate(45deg) }
 @media(prefers-reduced-motion:no-preference) {
-  [data-page-id="frontend"] { --effect:layerShift }
-  [data-page-id="backend"] { --effect:packetShift }
-  [data-page-id="stats"] { --effect:barShift }
-  [data-page-id="quiz"] { --effect:scoreShift }
   .glitch { position:relative; display:block; width:fit-content }
   .glitch > span { position:absolute; inset:0; pointer-events:none; text-transform:inherit }
   .glitch > span::before,.glitch > span::after {
     content:attr(data-copy); position:absolute; inset:0; opacity:0;
-    color:var(--split-a); --shift:.08em; animation:var(--effect,slice) .54s .22s ease-out both;
+    color:var(--split-a); --shift:.12em; animation:slice .74s .32s ease-out;
   }
-  .glitch > span::after { color:var(--split-b); --shift:-.075em; animation-delay:.28s }
+  .glitch > span::after { color:var(--split-b); --shift:-.1em; animation-delay:.38s }
   footer:not(.revealed) .glitch > span::before,footer:not(.revealed) .glitch > span::after { animation:none }
   footer.revealed > a .glitch > span::before { animation-delay:.48s }
   footer.revealed > a .glitch > span::after { animation-delay:.54s }
-  .language[open] > div { animation:openMenu .23s ease-out }
-  .decode { width:fit-content; max-width:100% }
-  @media(max-width:740px) and (min-height:521px) {
-    .decode { margin-inline:auto }
+  .glitch:is(:hover,.pulse) > span::before,.glitch:is(:hover,.pulse) > span::after,
+  footer a:focus-visible .glitch > span::before,footer a:focus-visible .glitch > span::after {
+    animation-name:reslice; animation-delay:0s;
   }
+  .glitch:is(:hover,.pulse) > span::after { animation-delay:.055s }
+  .glitch > span { animation:signalSplit .72s .32s ease-out }
+  .glitch:is(:hover,.pulse) { animation:signalSplit .6s ease-out }
+  .language[open] > div { animation:openMenu .23s ease-out }
+  .decode b { animation:decodeColor 1.15s ease-out }
   .decode b::before,.decode b::after {
     content:attr(data-text); position:absolute; inset:0; opacity:0; pointer-events:none;
-    color:var(--split-a); --shift:.08em; animation:slice .68s ease-out both;
+    color:var(--split-a); --shift:.15em; animation:slice .85s ease-out;
   }
-  .decode b::after { color:var(--split-b); --shift:-.075em; animation-delay:.06s }
+  .decode b::after { color:var(--split-b); --shift:-.12em; animation-delay:.06s }
+  .decode:is(:hover,:focus-within) b,.decode b.pulse { animation:split .72s ease-out }
+  .decode:hover b::before,.decode:hover b::after,.decode b.pulse::before,.decode b.pulse::after { animation-name:reslice }
   section:not(#home),pre,.demo button,#quiz [aria-live] { animation:enter .45s ease-out }
   .beat { display:inline-block; animation:beat .42s ease-out }
   .meter i { transition:width .45s ease }
@@ -237,25 +239,9 @@ section:not(#home) button[aria-pressed=true] { background:color-mix(in srgb,var(
   ::view-transition-group(root) { animation-duration:.38s }
 }
 @keyframes openMenu { from { opacity:0; transform:translateY(-8px) } }
-@keyframes layerShift {
-  0%,100% { opacity:0; clip-path:inset(50% 0) }
-  30%,68% { opacity:1; clip-path:inset(15% 0 56%); transform:translate(var(--shift),calc(-1 * var(--shift))) }
-  48% { opacity:.8; clip-path:inset(63% 0 14%); transform:translateY(var(--shift)) }
-}
-@keyframes packetShift {
-  0%,100% { opacity:0; clip-path:inset(5% 100% 5% 0) }
-  25%,80% { opacity:1; clip-path:inset(5% 60% 5% 12%); transform:translateY(var(--shift)) }
-  54% { opacity:1; clip-path:inset(5% 0 5% 76%); transform:translateX(var(--shift)) }
-}
-@keyframes barShift {
-  0%,100% { opacity:0; clip-path:inset(100% 0 0) }
-  35%,72% { opacity:1; clip-path:polygon(0 100%,0 65%,25% 65%,25% 45%,50% 45%,50% 30%,75% 30%,75% 12%,100% 12%,100% 100%); transform:translateY(var(--shift)) }
-  55% { opacity:.35; transform:translateX(var(--shift)) }
-}
-@keyframes scoreShift {
-  0%,100% { opacity:0; transform:scale(1) }
-  32%,68% { opacity:.9; transform:scale(1.03) translateX(var(--shift)); clip-path:inset(25% 0 46%) }
-  48% { opacity:.65; transform:scale(.98); clip-path:inset(53% 0 20%) }
+@keyframes signalSplit {
+  18%,65% { translate:2px; text-shadow:-3px 0 var(--split-a),3px 0 var(--split-b) }
+  38%,78% { translate:-2px; text-shadow:2px 0 var(--split-a),-2px 0 var(--split-b) }
 }
 @keyframes drift { 50% { transform:translateY(6px) rotate(45deg) } }
 @keyframes enter { from { opacity:0; translate:0 14px } }
@@ -265,6 +251,20 @@ section:not(#home) button[aria-pressed=true] { background:color-mix(in srgb,var(
   18%,64% { opacity:1; clip-path:inset(24% 0 57%); transform:translateX(var(--shift)) }
   35%,78% { opacity:1; clip-path:inset(62% 0 15%); transform:translateX(calc(-1 * var(--shift))) }
   50% { opacity:.8; clip-path:inset(45% 0 48%); transform:none }
+}
+@keyframes reslice {
+  0%,100% { opacity:0; clip-path:inset(80% 0 10%) }
+  20%,68% { opacity:1; clip-path:inset(54% 0 24%); transform:translateX(var(--shift)) }
+  40%,80% { opacity:1; clip-path:inset(17% 0 63%); transform:translateX(calc(-1 * var(--shift))) }
+}
+@keyframes decodeColor {
+  0%,28% { color:var(--split-a); text-shadow:-5px 0 var(--split-b),4px 0 var(--blue) }
+  42%,70% { color:var(--split-b); text-shadow:4px 0 var(--split-a),-3px 0 var(--edge); transform:skewX(-5deg) }
+  54%,80% { color:white; text-shadow:-3px 0 var(--split-b),2px 0 var(--split-a); transform:skewX(3deg) }
+}
+@keyframes split {
+  20%,65% { color:var(--split-a); text-shadow:5px 0 var(--split-b); transform:skewX(-4deg) }
+  40%,75% { color:var(--split-b); text-shadow:-4px 0 var(--split-a); transform:skewX(3deg) }
 }
 @media(max-width:960px) {
   [data-theme] { --header:106px }
