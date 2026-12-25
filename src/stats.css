@@ -1,15 +1,15 @@
 #stats {
   --line:color-mix(in srgb,var(--blue) 16%,#ffffff0d);
   --haze:color-mix(in srgb,var(--blue) 17%,transparent);
-  padding:0 max(5%, (100% - 1240px)/2);
+  padding:0 var(--content-margin);
   background:radial-gradient(ellipse 48% 510px at 75% 265px,var(--haze),transparent);
 }
-.statRow { width:100%; display:grid; grid-template-columns:47% 46%; align-items:center; gap:7%; padding:clamp(44px,5vw,84px) 0; border-bottom:1px solid var(--line) }
+.statRow { width:100%; display:grid; grid-template-columns:47% 46%; align-items:center; gap:7%; padding:var(--row-space) 0; border-bottom:1px solid var(--line) }
 .statRow > div { min-width:0 }
 .statRow small { font:600 13px/1.5 monospace; letter-spacing:.075em; text-transform:uppercase; color:var(--light) }
-#stats h2 { width:fit-content; font-size:clamp(48px,7.3vw,105px); letter-spacing:-.07em; line-height:1.1; padding-right:.05em; margin:14px 0 18px; background:linear-gradient(115deg,white 12%,var(--light) 65%,var(--edge)); color:transparent; background-clip:text }
-.statRow h3 { font-size:clamp(28px,3vw,48px); letter-spacing:-.045em; margin:15px 0 20px; line-height:1.12 }
-#stats p { margin:14px 0 22px; font-size:clamp(16px,1.3vw,20px); line-height:1.6 }
+#stats h2 { width:fit-content; font-size:var(--page-title); letter-spacing:-.05em; line-height:1.1; padding-right:.05em; margin:14px 0 18px; background:linear-gradient(115deg,white 12%,var(--light) 65%,var(--edge)); color:transparent; background-clip:text }
+.statRow h3 { font-size:var(--section-title); letter-spacing:-.045em; margin:15px 0 20px; line-height:1.12 }
+#stats p { margin:14px 0 22px; font-size:var(--body-size); line-height:1.6 }
 #stats .fact { font-size:15px; margin:18px 0 12px; min-height:4.8em }
 .growth a { color:var(--light); font-size:14px; text-underline-offset:4px; text-decoration:underline }
 .growthKeys { display:grid; gap:6px }
@@ -17,7 +17,7 @@
 .growthKeys i { width:9px; height:9px; border-radius:50%; background:var(--tone); box-shadow:0 0 12px var(--tone) }
 .growthKeys b { font:600 17px monospace; color:var(--tone) }
 #stats .growthKeys button[aria-pressed=true] { border-color:var(--tone); background:color-mix(in srgb,var(--tone) 8%,transparent) }
-.rings { width:100%; max-width:550px; justify-self:center; overflow:visible; background:radial-gradient(closest-side,var(--haze),transparent) }
+.rings { width:100%; max-width:400px; justify-self:center; overflow:visible; background:radial-gradient(closest-side,var(--haze),transparent) }
 .arc { filter:drop-shadow(0 0 5px currentColor) }
 .statRow label { display:grid; color:var(--light); font:16px monospace; gap:5px }
 .statRow input { width:100%; margin:0; accent-color:var(--light); cursor:pointer; height:36px }
@@ -58,7 +58,6 @@
 @media(max-width:740px) {
   #stats { background:radial-gradient(ellipse 82% 350px at 50% 55vh,var(--haze),transparent) }
   .statRow { grid-template-columns:100%; gap:20px; padding:34px 0 }
-  #stats h2 { font-size:13vw }
   .growth > div { display:contents }
   .growth { gap:10px }
   .growth h2,.growth p:first-of-type { margin:0!important }

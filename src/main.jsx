@@ -7,7 +7,7 @@ import CodeMotion from './CodeMotion'
 import './style.css'
 import Quiz from './Quiz'
 import Stats from './Stats'
-import Glitch from './Glitch'
+import Glitch, { replayGlitch } from './Glitch'
 import Backend from './Backend'
 import Frontend from './Frontend'
 import LanguageAtlas from './LanguageAtlas'
@@ -22,10 +22,20 @@ const examples = {
   'C#': 'Console.WriteLine("Salom!");'
 }
 
+function readChoice(key) {
+  try { return localStorage.getItem(key) } catch { return null }
+}
+
+function saveChoice(key, value) {
+  try { localStorage.setItem(key, value) } catch { /* Storage is optional. */ }
+}
+
 function useChoice(key, options) {
-  const saved = localStorage.getItem(key)
-  const [value, setValue] = useState(options.includes(saved) ? saved : options[0])
-  useEffect(() => { localStorage.setItem(key, value) }, [value])
+  const [value, setValue] = useState(() => {
+    const saved = readChoice(key)
+    return options.includes(saved) ? saved : options[0]
+  })
+  useEffect(() => { saveChoice(key, value) }, [key,value])
   return [value, setValue]
 }
 
@@ -74,19 +84,19 @@ function Title({ text }) {
     let index = 0
     const timer = setInterval(() => {
       index++
-      setDisplay(text.split('').map((c,i) => i < index || c === ' ' ? c : '{}#01'[Math.floor(Math.random()*5)]).join(''))
+      setDisplay(text.split('').map((c,i) => i < index || i >= index + 3 || c === ' ' ? c : '{}#01'[Math.floor(Math.random()*5)]).join(''))
       if (index >= text.length) clearInterval(timer)
     }, 40)
     return () => clearInterval(timer)
   }, [text])
-  return <span className="decode" aria-label={text}>{text}<b data-text={display} key={text} aria-hidden="true">{display}</b></span>
+  return <span className="decode" onMouseEnter={e=>replayGlitch(e.currentTarget)}>{text}<b data-text={display} key={text} aria-hidden="true">{display}</b></span>
 }
 
 function currentPage() {
   const route = routes.find(item=>item.path===location.pathname) || routes[0]
   const legacy = location.hash.slice(1)
   if (!ids.includes(legacy)) return route
-  const saved = localStorage.getItem('language')
+  const saved = readChoice('language')
   const lang = location.pathname==='/' && languages.includes(saved) ? saved : route.lang
   history.replaceState(null,'',pathFor(legacy,lang)+location.search)
   return {id:legacy,lang}
@@ -138,7 +148,7 @@ function App() {
   const title = nav[ids.indexOf(active)]
   useEffect(() => {
     document.documentElement.lang = lang
-    localStorage.setItem('language',lang)
+    saveChoice('language',lang)
     const origin = new URL(document.querySelector('link[rel=canonical]')?.href || location.href).origin
     const page = metadata(route,origin)
     document.title = page.title
@@ -165,8 +175,7 @@ function App() {
         return !item.closest('[inert]') && rect.height && rect.top >= top && rect.bottom <= innerHeight
       })
       if (!item || item.matches(':hover')) return
-      item.classList.add('pulse')
-      setTimeout(()=>item.classList.remove('pulse'),1000)
+      replayGlitch(item)
     }, 60000)
     return () => {
       window.removeEventListener('hashchange', update)
@@ -195,7 +204,7 @@ function App() {
           <strong>JS</strong><strong>Python</strong><strong>C++</strong>
         </div>
         <div className="copy">
-          <h1><Title text={t('Dasturlash','Открой мир','Explore the world')}/>
+          <h1><Title key={lang} text={t('Dasturlash','Открой мир','Explore the world')}/>
             <span>{t('olamini kashf et.','программирования.','of programming.')}</span>
           </h1>
           <p>{t('Birinchi kodingdan katta loyihalargacha.','От первой строки кода до больших проектов.','From your first line of code to big projects.')}</p>
@@ -212,7 +221,10 @@ function App() {
       {active === 'stats' && <Stats t={t} snippet={snippet} names={Object.keys(examples)} sorted={sorted} setSorted={setSorted}/>}
       <React.Activity mode={active==='quiz'?'visible':'hidden'}><Quiz t={t} lang={lang}/></React.Activity>
     </main>
-    <footer ref={footer}>
+    <footer ref={footer} onFocus={e=>{
+      const label = e.target.querySelector('.glitch')
+      if (label && e.target.matches(':focus-visible')) replayGlitch(label)
+    }}>
       <span>{t('Muallif','Автор','Author')} · <a href="https://github.com/Islomhp1" target="_blank" rel="noreferrer"><Glitch as="span">Islombek</Glitch></a></span>
       <a href="https://github.com/Islomhp1/CodeSphere" target="_blank" rel="noreferrer"><Glitch as="span">GitHub ↗</Glitch></a>
     </footer>

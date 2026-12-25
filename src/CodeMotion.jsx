@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useLayoutEffect, useRef } from 'react'
 
 const clamp = value => Math.max(0, Math.min(1, value))
 
@@ -54,15 +54,15 @@ function paint(ctx, progress, colors) {
 
 export default function CodeMotion({ t, theme, languagesUrl }) {
   const ref = useRef(null)
-  useEffect(() => {
+  useLayoutEffect(() => {
     const canvas = ref.current
     const ctx = canvas.getContext('2d')
     const hero = canvas.closest('#home')
     const story = hero.parentElement
-    const copy = hero.querySelector('.copy')
     const planet = hero.querySelector('.planet')
-    const captions = hero.querySelectorAll('.caption')
-    story.style.setProperty('--scenes', captions.length + 1)
+    const scenes = hero.querySelectorAll('.copy,.caption')
+    const last = scenes.length - 1
+    story.style.setProperty('--scenes', scenes.length)
     const reduce = matchMedia('(prefers-reduced-motion: reduce)')
     const style = getComputedStyle(hero)
     const colors = ['--light','--blue','--edge'].map(key => style.getPropertyValue(key).trim())
@@ -71,18 +71,12 @@ export default function CodeMotion({ t, theme, languagesUrl }) {
 
     function render() {
       const intro = clamp(1 - progress)
-      copy.inert = intro <= .5
+      const active = Math.round(progress)
       planet.inert = intro < .3
       planet.querySelector('canvas').hidden = intro === 0
       hero.style.setProperty('--intro', intro)
-      hero.style.setProperty('--progress', progress / captions.length)
-      captions.forEach((caption, i) => {
-        const delta = i + 1 - progress
-        const visibility = clamp((.5 - Math.abs(delta)) * 4)
-        caption.inert = visibility < .25
-        caption.style.opacity = visibility
-        caption.style.translate = '0 ' + (delta * 52) + 'px'
-      })
+      hero.style.setProperty('--progress', progress / last)
+      scenes.forEach((scene, i) => { scene.inert = i !== active })
       if (intro < 1) paint(ctx, progress, colors)
     }
     function tick(now) {
@@ -93,8 +87,11 @@ export default function CodeMotion({ t, theme, languagesUrl }) {
       render()
       frame = progress === target ? null : requestAnimationFrame(tick)
     }
+    function scrollProgress() {
+      return last * clamp(window.scrollY / (story.offsetHeight - hero.offsetHeight))
+    }
     function update() {
-      target = captions.length * clamp(window.scrollY / (story.offsetHeight - hero.offsetHeight))
+      target = scrollProgress()
       if (reduce.matches) {
         cancelAnimationFrame(frame)
         frame = null
@@ -102,8 +99,9 @@ export default function CodeMotion({ t, theme, languagesUrl }) {
         render()
       } else if (!frame) frame = requestAnimationFrame(tick)
     }
-    progress = captions.length * clamp(window.scrollY / (story.offsetHeight - hero.offsetHeight))
-    update()
+    progress = scrollProgress()
+    if (reduce.matches) progress = Math.round(progress)
+    render()
     window.addEventListener('scroll', update, { passive:true })
     window.addEventListener('resize', update)
     reduce.addEventListener('change', update)

@@ -1,27 +1,27 @@
 #quiz {
   --qline:color-mix(in srgb,var(--blue) 18%,#ffffff12);
   --aura:color-mix(in srgb,var(--blue) 15%,transparent);
-  padding:clamp(34px,6vh,80px) max(5%, (100% - 1120px)/2);
+  padding:clamp(28px,5vh,48px) max(5%, (100% - 1000px)/2);
   background:radial-gradient(ellipse 46% 440px at 22% 270px,var(--aura),transparent);
   justify-content:flex-start;
 }
 #quiz:focus { outline:none }
 #quiz > div { width:100% }
 .quizGame,.quizTop { display:grid; grid-template-columns:34% 58%; gap:8%; align-items:start }
-.quizSide { display:grid; justify-items:center; gap:22px; padding-top:16px }
+.quizSide { display:grid; justify-items:center; gap:16px; padding-top:6px }
 #quiz small { font:600 14px/1.5 monospace; text-transform:uppercase; letter-spacing:.07em; color:var(--light) }
-.quizDial { width:100%; max-width:334px; justify-self:center; background:radial-gradient(closest-side,var(--aura),transparent) }
+.quizDial { width:100%; max-width:228px; justify-self:center; background:radial-gradient(closest-side,var(--aura),transparent) }
 .scoreArc { filter:drop-shadow(0 0 5px var(--blue)) }
 .tally { display:flex; width:100%; justify-content:center }
 .tally span { display:grid; gap:6px; text-align:center; width:50%; color:#cbd2e7; font-size:15px }
 .tally span + span { border-left:1px solid var(--qline) }
 .tally b { font-size:28px }
-.challenge { min-width:0; padding:clamp(20px,3vw,42px); background:linear-gradient(140deg,var(--aura),#ffffff04); border:1px solid var(--qline); border-radius:24px }
-#quiz h2 { font-size:clamp(25px,2.7vw,42px); margin:16px 0 24px; line-height:1.14; letter-spacing:-.04em }
-#quiz pre { background:#0004; border:1px solid var(--qline); border-radius:14px; white-space:pre-wrap; overflow-wrap:anywhere; padding:18px; font-size:clamp(15px,1.5vw,22px); line-height:1.5; margin:14px 0 22px }
+.challenge { min-width:0; padding:clamp(20px,2.5vw,30px); background:linear-gradient(140deg,var(--aura),#ffffff04); border:1px solid var(--qline); border-radius:24px }
+#quiz h2 { font-size:clamp(24px,2.4vw,32px); margin:16px 0 24px; line-height:1.14; letter-spacing:-.04em }
+#quiz pre { background:#0004; border:1px solid var(--qline); border-radius:14px; white-space:pre-wrap; overflow-wrap:anywhere; padding:18px; font-size:clamp(15px,1.5vw,17px); line-height:1.5; margin:14px 0 22px }
 #quiz button { margin:0 }
-#quiz .choice { width:100%; display:flex; align-items:center; text-align:left; gap:16px; padding:12px 16px; margin:10px 0 0; border-radius:14px; font:600 clamp(15px,1.35vw,19px) monospace; overflow-wrap:anywhere; color:#eef3ff }
-#quiz .choice b { padding:7px 10px; border:1px solid var(--qline); background:var(--space); border-radius:8px }
+#quiz .choice { width:100%; display:flex; align-items:center; text-align:left; gap:16px; padding:9px 14px; margin:10px 0 0; border-radius:14px; font:600 clamp(15px,1.35vw,16px) monospace; overflow-wrap:anywhere; color:#eef3ff }
+#quiz .choice b { padding:5px 9px; border:1px solid var(--qline); background:var(--space); border-radius:8px }
 #quiz .choice span { margin-left:auto; font-size:24px }
 #quiz .choice:disabled { cursor:default; border-color:var(--qline) }
 #quiz .choice:enabled:hover { background:var(--aura); border-color:var(--light) }
@@ -29,10 +29,10 @@
 #quiz .wrong,#quiz .choice.wrong { color:#ff9eae }
 #quiz .choice:is(.right,.wrong) { border-color:currentColor; background:color-mix(in srgb,currentColor 9%,transparent) }
 .verdict { margin-top:24px }
-#quiz p { font-size:clamp(16px,1.3vw,20px); margin:10px 0 18px; line-height:1.55 }
+#quiz p { font-size:var(--body-size); margin:10px 0 18px; line-height:1.55 }
 #quiz .cta { font-size:16px; color:var(--ink); border:0 }
 .quizTop { grid-template-columns:60% 32%; align-items:center }
-#quiz .quizTop h2 { font-size:clamp(40px,5vw,78px); background:linear-gradient(110deg,white,var(--light),var(--edge)); background-clip:text; color:transparent }
+#quiz .quizTop h2 { font-size:clamp(34px,4vw,52px); background:linear-gradient(110deg,white,var(--light),var(--edge)); background-clip:text; color:transparent }
 .quizActions { display:flex; gap:10px; flex-wrap:wrap }
 .topicScores { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr)); gap:24px; padding:36px 0; margin-top:26px; border-block:1px solid var(--qline) }
 .topicScores b { float:right; color:var(--light) }

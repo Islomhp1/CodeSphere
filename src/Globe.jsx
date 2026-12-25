@@ -45,7 +45,7 @@ function makeLand() {
 const cities = [[69,41],[2,49],[77,28],[104,1],[139,36],[31,30],[37,-1],[18,-34],[116,40],[-74,41],[-122,38],[-46,-23],[151,-34],[55,25],[-99,19]].map(pair => point(...pair))
 const routes = [[0,1],[0,2],[0,8],[1,5],[2,3],[2,13],[4,8],[5,6],[6,7],[1,9],[9,10],[9,11],[3,12],[10,14],[11,14],[8,3],[5,13]].map(([a,b]) =>
   Array.from({ length: 51 }, (_, i) => cities[a].clone().lerp(cities[b], i/50).normalize()
-    .multiplyScalar(1 + 0.13 * Math.sin(i * Math.PI / 50)))
+    .multiplyScalar(1 + .055 * cities[a].distanceTo(cities[b]) * Math.sin(i * Math.PI / 50)))
 )
 
 let land
@@ -121,7 +121,7 @@ export default function Globe({ theme, label }) {
         const p = project(position)
         if (p.z <= 0) continue
         const width = 6 + p.z * 9
-        ctx.globalAlpha = .67 + index * .03
+        ctx.globalAlpha = (.67 + index * .03) * Math.min(1,p.z * 8)
         if (particles) {
           ctx.fillStyle = cosmic && index > 7 ? '#ffdc94' : light
           ctx.fillRect(p.x*482, -p.y*482, 2+index/4, 2+index/4)
@@ -138,21 +138,22 @@ export default function Globe({ theme, label }) {
       ctx.lineWidth = 1.8
       ctx.strokeStyle = light + 'da'
       routes.forEach((path,i) => {
+        // Fade the whole connection before either city crosses the horizon.
+        const depth = Math.min(project(path[0]).z,project(path.at(-1)).z)
+        if (depth <= 0) return
+        ctx.globalAlpha = Math.min(1,depth * 6)
         ctx.beginPath()
-        let started = false
         for (const position of path) {
           const p = project(position)
-          if (p.z < 0 && p.x*p.x + p.y*p.y < 1) { started = false; continue }
-          if (started) ctx.lineTo(p.x*488,-p.y*488)
-          else ctx.moveTo(p.x*488,-p.y*488)
-          started = true
+          ctx.lineTo(p.x*488,-p.y*488)
         }
         ctx.stroke()
         const progress = (time/55 + i*17) % (path.length-1)
         const index = Math.floor(progress)
         const signal = project(signalPoint.lerpVectors(path[index],path[index+1],progress-index))
-        if (signal.z > 0) dot(signal.x*488,-signal.y*488,3,'white')
+        dot(signal.x*488,-signal.y*488,3,'white')
       })
+      ctx.globalAlpha = 1
       ctx.shadowColor = blue
       ctx.shadowBlur = 18
       for (const city of cities) {

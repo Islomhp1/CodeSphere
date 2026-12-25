@@ -1,15 +1,15 @@
 #backend {
   --line:color-mix(in srgb,var(--blue) 22%,#ffffff12);
   --aura:color-mix(in srgb,var(--blue) 18%,transparent);
-  padding:0 max(5%, (100% - 1240px)/2);
+  padding:0 var(--content-margin);
   background:radial-gradient(ellipse 48% 400px at 75% 220px,var(--aura),transparent);
 }
-#backend > div { width:100%; padding-block:clamp(40px,5vw,74px) }
+#backend > div { width:100%; padding-block:var(--row-space) }
 #backend small { color:var(--light); font:600 13px/1.5 monospace; text-transform:uppercase; letter-spacing:.09em }
-#backend h2 { font-size:clamp(58px,9vw,124px); width:fit-content; margin:12px 0 22px; letter-spacing:-.07em; line-height:1.12; padding-right:.06em; background:linear-gradient(110deg,white 16%,var(--light) 60%,var(--edge)); color:transparent; background-clip:text }
-#backend p { font-size:clamp(16px,1.3vw,20px); line-height:1.65; margin:0; max-width:76ch }
+#backend h2 { font-size:var(--page-title); width:fit-content; margin:12px 0 22px; letter-spacing:-.05em; line-height:1.12; padding-right:.06em; background:linear-gradient(110deg,white 16%,var(--light) 60%,var(--edge)); color:transparent; background-clip:text }
+#backend p { font-size:var(--body-size); line-height:1.65; margin:0; max-width:76ch }
 .beHero { display:grid; grid-template-columns:41% 56%; gap:28px 3%; align-items:center }
-.network { width:100%; overflow:visible; background:radial-gradient(var(--line) 1px,transparent 1.5px) center/18px 18px }
+.network { width:100%; max-width:510px; justify-self:center; overflow:visible; background:radial-gradient(var(--line) 1px,transparent 1.5px) center/18px 18px }
 .network text { text-anchor:middle; fill:#eef3ff; font:600 20px monospace }
 .network .screen { fill:var(--light); font:bold 40px monospace }
 .network .apiLabel { font:bold 26px monospace; letter-spacing:4px; fill:var(--light) }
@@ -23,7 +23,7 @@
 #backend .cta { color:var(--ink); border:0; padding-inline:22px; font-weight:750 }
 .beControls output { color:var(--light); font:15px/1.5 monospace; margin-left:auto }
 #backend .beTrace { padding-top:0 }
-#backend h3 { font-size:clamp(30px,3.2vw,50px); letter-spacing:-.05em; margin:12px 0 22px }
+#backend h3 { font-size:var(--section-title); letter-spacing:-.05em; margin:12px 0 22px }
 .bePair { display:grid; grid-template-columns:1fr 1fr; gap:18px }
 .bePair .console { min-width:0; border-color:var(--line); background:linear-gradient(135deg,var(--aura),#ffffff03 86%) }
 .bePair pre { font-size:clamp(14px,1.25vw,19px); min-height:155px; padding:22px 5% }
@@ -53,7 +53,7 @@
   .beHero,.bePair,.beGuide > div { grid-template-columns:100%; gap:15px }
   #backend { background:radial-gradient(ellipse 80% 280px at 50% 345px,var(--aura),transparent) }
   #backend .beHero { text-align:center; padding-top:30px }
-  #backend h2 { margin:10px auto; font-size:17vw }
+  #backend h2 { margin:10px auto }
   .beControls,.beControls > div { justify-content:center }
   #backend .beControls > div button { font-size:13px; padding:8px }
   .network { max-width:460px; justify-self:center }
